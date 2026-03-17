@@ -1,8 +1,13 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from backend.app.routers.auth import router as auth_router
 
-app = FastAPI()
+from backend.routers.auth import router as auth_router
+from backend.db.base import engine, Base
+
+# Create tables (migrations will be added later via Alembic)
+Base.metadata.create_all(bind=engine)
+
+app = FastAPI(title="Booking System API")
 
 app.add_middleware(
     CORSMiddleware,
@@ -13,3 +18,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+
+@app.get("/health")
+async def health_check():
+    return {"status": "ok"}
