@@ -13,3 +13,7 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+
+# Admin router
+from backend.routers.admin import router as admin_router
+app.include_router(admin_router, prefix="/api/admin", tags=["admin"])
