@@ -1,8 +1,12 @@
-import os
-from dotenv import load_dotenv
+from pydantic import BaseSettings
 
-load_dotenv()
+class Settings(BaseSettings):
+    database_url: str = "postgresql://user:password@localhost/app"
+    secret_key: str = "your-secret-key"
+    mailhog_host: str = "localhost"
+    mailhog_port: int = 1025
+    
+    class Config:
+        env_file = ".env"
 
-DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://user:pass@localhost/db")
-SECRET_KEY = os.getenv("SECRET_KEY", "your-secret-key")
-ALGORITHM = os.getenv("ALGORITHM", "HS256")
+settings = Settings()
