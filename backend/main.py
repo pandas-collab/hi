@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from backend.app import admin
 from fastapi.middleware.cors import CORSMiddleware
 from backend.app.routers.auth import router as auth_router
 
@@ -13,3 +14,4 @@ app.add_middleware(
 )
 
 app.include_router(auth_router)
+app.include_router(admin.router)
